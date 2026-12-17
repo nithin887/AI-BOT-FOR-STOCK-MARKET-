@@ -1,0 +1,355 @@
+# Indian Stock Market AI Alert Bot
+
+## 1. Project Overview
+
+The Indian Stock Market AI Alert Bot is a Python-based application developed on AWS EC2. It monitors selected Indian stocks, calculates technical indicators and sends potential trading alerts through Telegram.
+
+The application is designed for market monitoring and decision support. It does not automatically execute stock market orders.
+
+## 2. Project Objectives
+
+- Monitor selected Indian NSE-listed stocks.
+- Retrieve historical stock market data.
+- Calculate technical indicators.
+- Identify potential BUY, SELL and HOLD signals.
+- Send notifications through Telegram.
+- Run the application on AWS EC2.
+- Automate stock scanning using Linux services.
+
+## 3. Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| AWS EC2 | Cloud server |
+| Amazon Linux 2023 | Operating system |
+| Python 3 | Application development |
+| Git | Version control |
+| GitHub | Source code management |
+| Yahoo Finance / yfinance | Initial market data source |
+| Pandas | Data processing |
+| NumPy | Numerical calculations |
+| Requests | Telegram API communication |
+| python-dotenv | Environment configuration |
+| Telegram Bot API | Stock alert notifications |
+
+## 4. Project Architecture
+
+1. AWS EC2 provides the computing environment.
+2. Python retrieves historical stock data.
+3. Pandas processes the market data.
+4. RSI, MACD and moving averages are calculated.
+5. The application evaluates predefined signal conditions.
+6. Telegram sends notifications when potential signals are identified.
+
+## 5. AWS EC2 Environment Setup
+
+Connect to the EC2 instance using EC2 Instance Connect.
+
+Check Python:
+
+```bash
+python3 --version
+```
+
+Check Git:
+
+```bash
+git --version
+```
+
+Install required packages:
+
+```bash
+sudo dnf update -y
+sudo dnf install -y python3 python3-pip git
+```
+
+Create the project directory:
+
+```bash
+mkdir -p ~/stock-ai-bot
+cd ~/stock-ai-bot
+```
+
+## 6. Python Virtual Environment
+
+Create a virtual environment:
+
+```bash
+python3 -m venv venv
+```
+
+Activate it:
+
+```bash
+source venv/bin/activate
+```
+
+Upgrade pip:
+
+```bash
+python -m pip install --upgrade pip
+```
+
+## 7. Install Python Dependencies
+
+Create `requirements.txt`:
+
+```text
+yfinance
+pandas
+numpy
+requests
+python-dotenv
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Verify:
+
+```bash
+pip list
+```
+
+## 8. Project Folder Structure
+
+```text
+stock-ai-bot/
+│
+├── app.py
+├── market_data.py
+├── indicators.py
+├── ai_analysis.py
+├── alerts.py
+├── config.py
+├── test_telegram.py
+│
+├── requirements.txt
+├── .env
+├── .gitignore
+│
+├── logs/
+│
+└── venv/
+```
+
+### File Descriptions
+
+| File | Description |
+|---|---|
+| app.py | Main stock scanning application |
+| market_data.py | Retrieves stock market data |
+| indicators.py | Calculates technical indicators |
+| ai_analysis.py | Future AI-based signal explanations |
+| alerts.py | Telegram notification functions |
+| config.py | Application configuration |
+| test_telegram.py | Tests Telegram connectivity |
+| requirements.txt | Python dependencies |
+| .env | Private API credentials |
+| logs/ | Application logs |
+
+## 9. Indian Stock Market Data
+
+The initial implementation uses Yahoo Finance through the yfinance Python library.
+
+Example NSE ticker symbols:
+
+```python
+stocks = [
+    "RELIANCE.NS",
+    "TCS.NS",
+    "INFY.NS",
+    "HDFCBANK.NS",
+    "ICICIBANK.NS"
+]
+```
+
+Example data retrieval:
+
+```python
+import yfinance as yf
+
+stock = yf.Ticker("RELIANCE.NS")
+data = stock.history(period="6mo", interval="1d")
+
+print(data.tail())
+```
+
+Note: Yahoo Finance data may be delayed, incomplete or unavailable. It should not be treated as guaranteed real-time exchange data.
+
+## 10. Technical Indicators
+
+### RSI – Relative Strength Index
+
+RSI measures the strength of recent price movements.
+
+- RSI below 30: Potentially oversold.
+- RSI above 70: Potentially overbought.
+- RSI between 30 and 70: Neither threshold reached.
+
+### MACD – Moving Average Convergence Divergence
+
+MACD helps identify changes in price momentum.
+
+- MACD above signal line: Positive momentum indication.
+- MACD below signal line: Negative momentum indication.
+
+### SMA – Simple Moving Average
+
+- SMA 20: Average closing price over 20 periods.
+- SMA 50: Average closing price over 50 periods.
+
+These indicators are used together to evaluate potential market signals.
+
+## 11. Trading Signal Conditions
+
+The initial experimental strategy uses these conditions:
+
+### Potential BUY
+
+- RSI below 30.
+- MACD above its signal line.
+- Stock price above SMA 20.
+
+### Potential SELL
+
+- RSI above 70.
+- MACD below its signal line.
+- Stock price below SMA 20.
+
+### HOLD
+
+If neither condition is satisfied, the application displays HOLD / NO CLEAR SIGNAL.
+
+These are rule-based experimental signals, not guaranteed profitable trading recommendations.
+
+## 12. Telegram Integration
+
+Telegram is used to deliver notifications.
+
+Steps:
+
+1. Open Telegram.
+2. Search for @BotFather.
+3. Send `/newbot`.
+4. Create a bot name and username.
+5. Copy the generated bot token securely.
+6. Open the newly created bot.
+7. Press Start.
+8. Retrieve the Telegram chat ID.
+
+Create a `.env` file:
+
+```text
+TELEGRAM_BOT_TOKEN=YOUR_BOT_TOKEN
+TELEGRAM_CHAT_ID=YOUR_CHAT_ID
+```
+
+Protect the credentials:
+
+```bash
+chmod 600 .env
+```
+
+Never publish the `.env` file on GitHub.
+
+## 13. Running the Application
+
+Activate the virtual environment:
+
+```bash
+cd ~/stock-ai-bot
+source venv/bin/activate
+```
+
+Run the stock scanner:
+
+```bash
+python app.py
+```
+
+Test Telegram separately:
+
+```bash
+python test_telegram.py
+```
+
+## 14. Git and GitHub Integration
+
+Create `.gitignore`:
+
+```text
+.env
+venv/
+__pycache__/
+*.pyc
+logs/
+```
+
+Initialize Git:
+
+```bash
+git init
+```
+
+Add project files:
+
+```bash
+git add .
+```
+
+Commit:
+
+```bash
+git commit -m "Initial Indian Stock AI Alert Bot project"
+```
+
+Create a new repository on GitHub and connect it:
+
+```bash
+git branch -M main
+git remote add origin YOUR_GITHUB_REPOSITORY_URL
+git push -u origin main
+```
+
+Replace the repository URL with your actual GitHub repository URL.
+
+## 15. Future Enhancements
+
+- Automated stock scanning.
+- Telegram alert integration.
+- Duplicate alert prevention.
+- More NSE stock symbols.
+- Backtesting and paper trading.
+- Better risk management.
+- AI-generated signal explanations.
+- Historical performance reports.
+- AWS systemd service for automatic execution.
+- Improved market data source integration.
+
+## 16. Security Considerations
+
+- Never upload API tokens or passwords to GitHub.
+- Keep `.env` private.
+- Use a `.gitignore` file.
+- Protect AWS EC2 access.
+- Use secure credentials and environment variables.
+- Do not enable automatic real-money trading without extensive testing and appropriate safeguards.
+
+## 17. Disclaimer
+
+This project is intended for educational purposes and experimental stock market monitoring.
+
+Technical indicators do not guarantee market direction or investment returns. Market data may be delayed or inaccurate. All trading decisions must be independently evaluated by the user.
+
+---
+
+**Project Name:** Indian Stock Market AI Alert Bot  
+**Cloud Platform:** AWS EC2  
+**Operating System:** Amazon Linux 2023  
+**Programming Language:** Python  
+**Market:** Indian Stock Market (
